@@ -3,45 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лимиты | KL NoRules</title>
+    <title>Главная | KL NoRules</title>
     <link rel="stylesheet" href="style.css">
+    
+    <!-- Дополнительные стили специально для главной страницы-хаба -->
+    <style>
+        .hub-box {
+            background: linear-gradient(145deg, var(--bg-mid), var(--bg-deep));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 3rem 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            max-width: 900px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Оранжевая полоса сверху бокса */
+        .hub-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-strong), var(--neon-cyan), transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .hub-title {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hub-link {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        /* Эффект при наведении */
+        .hub-link:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.25);
+            background: rgba(255, 107, 0, 0.05);
+        }
+
+        /* Текст внутри кнопки */
+        .hub-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Декоративный блик при наведении */
+        .hub-link::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .hub-link:hover::after {
+            left: 100%;
+        }
+    </style>
 </head>
 <body>
 <div class="container">
-    <div class="nav-bar">
-        <a href="index.html" class="active">Лимиты</a>
-        <a href="ranks.html">Ранги</a>
-        <a href="promotion.html">Повышение</a>
-        <a href="punishments.html">Наказания</a>
-        <a href="foradmins.html">Для администрации</a>
-        <a href="rules.html">Правила админов</a>
-        <a href="general.html">Общие правила</a>
-        <a href="events.html">Ивенты</a>
-        <a href="staff.html">Состав</a>
-    </div>
-
+    
+    <!-- Шапка -->
     <div class="header">
         <div class="logo">KL|NoRules</div>
         <div class="sub">Брифинг администрации</div>
     </div>
 
-    <div class="section">
-        <div class="section-title">Лимиты администрации</div>
-        <div class="info-box">
-            Максимальное количество мест на каждой должности административного состава сервера NoRules.
+    <!-- Центральный Бокс с навигацией -->
+    <div class="hub-box">
+        <div class="hub-title">Навигация</div>
+        
+        <div class="hub-grid">
+            <a href="limits.html" class="hub-link"><span>Лимиты</span></a>
+            <a href="ranks.html" class="hub-link"><span>Ранги</span></a>
+            <a href="promotion.html" class="hub-link"><span>Повышение</span></a>
+            <a href="punishments.html" class="hub-link"><span>Наказания</span></a>
+            <a href="foradmins.html" class="hub-link"><span>Для администрации</span></a>
+            <a href="rules.html" class="hub-link"><span>Правила админов</span></a>
+            <a href="general.html" class="hub-link"><span>Общие правила</span></a>
+            <a href="events.html" class="hub-link"><span>Ивенты</span></a>
+            <a href="staff.html" class="hub-link"><span>Состав</span></a>
         </div>
-        <div class="grid-4">
-            <div class="limit-card"><div class="num">10</div><div class="label">Администраторов</div></div>
-            <div class="limit-card"><div class="num">7</div><div class="label">Старших администраторов</div></div>
-            <div class="limit-card"><div class="num">4</div><div class="label">Ведущих администраторов</div></div>
-            <div class="limit-card"><div class="num">2</div><div class="label">Эксперт-администраторов</div></div>
-        </div>
-        <div style="color: var(--text-dim); font-size: 0.85rem; text-align: center; margin-top: 1.5rem;">Стажёры не учитываются в лимите</div>
     </div>
 
+    <!-- Подвал -->
     <div class="footer">
         <div style="font-weight: 600; color: var(--accent); letter-spacing: 2px;">KL|NoRules</div>
-        <div style="margin-top: 0.5rem;"><a href="#" style="color:var(--text-dim); text-decoration:none;">↑ Наверх</a></div>
     </div>
     
     <div class="credit">
@@ -49,6 +138,7 @@
         <span class="text">Made by L</span>
         <span class="salute">🎭</span>
     </div>
+    
 </div>
 </body>
 </html>
